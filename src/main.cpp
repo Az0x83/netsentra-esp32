@@ -1,8 +1,9 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include "secrets.h"
+#include <HTTPClient.h>
 
-const int LED_PIN = 25; // PIN WIFI
+const int LED_PIN = 25; // PIN LED
 
 void setup()
 {
@@ -30,4 +31,19 @@ void setup()
 
 void loop()
 {
+    if (WiFi.status() == WL_CONNECTED)
+    {
+        HTTPClient http;
+        http.begin(SERVER_URL);                             // Adresse du serveur
+        http.addHeader("Content-Type", "application/json"); // On envoie du JSON
+        http.addHeader("X-API-Key", API_KEY);
+
+        String body = "{\"device_id\":\"esp32-01\",\"uptime\":" + String(millis() / 1000) + "}";
+
+        int code = http.POST(body); // Envoie et récupère le code de réponse
+        Serial.println(code);
+        http.end();
+    }
+
+    delay(10000); //  heartbeat toutes les 10 secondes
 }
