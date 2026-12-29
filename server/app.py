@@ -6,25 +6,41 @@ from config import API_KEY
 
 app = Flask(__name__)
 
-last_seen = None      
-last_uptime = None    
-events = [] 
+last_seen = None
+last_uptime = None
+events = []
+failed_attempts = {}   
 
 
-# Add event en haut de la liste
+# Add un event en haut de la liste
 def add_event(message):
     heure = time.strftime("%H:%M:%S")
     events.insert(0, heure + " - " + message)
 
-    if len(events) > 50:   # on garde les 50 plus récents
+    if len(events) > 50: # on garde les 50 plus récents
         events.pop()
 
 
-# ------- Dashboard ---------
+# Add un échec et déclenche l'alerte au 5e en une minute
+def record_failure(ip):
+    now = time.time()
+
+    # On garde seulement les échecs de moins de 60 secondes
+    recent = []
+    for t in failed_attempts.get(ip, []):
+        if now - t <= 60:
+            recent.append(t)
+
+    recent.append(now)
+    failed_attempts[ip] = recent
+
+    if len(recent) == 5:
+        add_event(" ALERTE : intrusion possible (" + ip + ")")
+
+
 @app.get("/")
 def dashboard():
     return app.send_static_file("index.html")
-
 
 
 @app.get("/health")
@@ -32,7 +48,6 @@ def health():
     return {"status": "ok"}
 
 
-# Réception d'un message de la carte
 @app.post("/heartbeat")
 def heartbeat():
     global last_seen, last_uptime
@@ -40,7 +55,8 @@ def heartbeat():
     # 1 Vérifier la clé
     key = request.headers.get("X-API-Key", "")
     if not hmac.compare_digest(key.encode(), API_KEY.encode()):
-        add_event("Clé refusée (" + request.remote_addr + ")") # event clé refusée
+        add_event("Clé refusée (" + request.remote_addr + ")") #event clé refusé
+        record_failure(request.remote_addr)
         return {"error": "unauthorized"}, 401
 
     # 2 Vérifier les données
@@ -65,17 +81,15 @@ def heartbeat():
     return {"status": "received"}
 
 
-# État de la carte
 @app.get("/status")
 def status():
-    if last_seen is None:      # aucun message reçu
+    if last_seen is None: #aucun message reçu
         return {"online": False, "seconds_ago": None}
 
     seconds_ago = int(time.time() - last_seen)
     return {"online": seconds_ago <= 30, "seconds_ago": seconds_ago}
 
 
-# Liste des événements
 @app.get("/events")
 def get_events():
     return {"events": events}
