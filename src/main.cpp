@@ -34,7 +34,7 @@ void loop()
     if (WiFi.status() == WL_CONNECTED)
     {
         HTTPClient http;
-        http.begin(SERVER_URL);                             // Adresse du serveur
+        http.begin(SERVER_URL);
         http.addHeader("Content-Type", "application/json"); // On envoie du JSON
         http.addHeader("X-API-Key", API_KEY);
 
@@ -42,6 +42,15 @@ void loop()
 
         int code = http.POST(body); // Envoie et récupère le code de réponse
         Serial.println(code);
+
+        // La LED scintille quand le serveur accepte le message
+        if (code == 200)
+        {
+            digitalWrite(LED_PIN, LOW);
+            delay(150);
+            digitalWrite(LED_PIN, HIGH);
+        }
+
         http.end();
     }
 

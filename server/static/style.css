@@ -1,0 +1,30 @@
+body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 25vh;           
+  text-align: center;
+  font-family: "Segoe UI", sans-serif;
+  color: #e6e6e6;
+  background: #121212;
+}
+
+h1 {
+  font-size: 2rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #333;
+}
+
+#state {
+  padding: 24px 16px;
+  font-size: 1.2rem;
+  background: #1e1e1e;
+  border-left: 4px solid;
+}
+
+#state.online  { border-color: #4caf50; }
+#state.offline { border-color: #ef5350; }
+
+@media (max-width: 600px) {
+  h1     { font-size: 1.6rem; }
+  #state { font-size: 1.1rem; }
+}

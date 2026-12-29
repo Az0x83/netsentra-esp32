@@ -14,7 +14,7 @@ def health():
 
 @app.post("/heartbeat")
 def heartbeat():
-    
+
     key = request.headers.get("X-API-Key", "") #1 lire la clé envoyée
     if not hmac.compare_digest(key.encode(), API_KEY.encode()): #2 est-ce la bonne ?
         print("Rejected: bad key from", request.remote_addr)
@@ -38,6 +38,9 @@ def status():
     seconds_ago = None if last_seen is None else int(time.time() - last_seen)
     return {"online": online, "seconds_ago": seconds_ago}
 
+@app.get("/")
+def dashboard():
+    return app.send_static_file("index.html")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Netsentra</title>
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<h1>Netsentra</h1>
+<p id="state">Chargement...</p>
+
+<script>
+  async function refresh() {
+    const state = document.getElementById("state");
+    try {
+      const response = await fetch("/status");      
+      const data = await response.json();           
+
+      const label = data.online ? "En ligne" : "Hors ligne";
+      const seen = data.seconds_ago === null ? "jamais" : `il y a ${data.seconds_ago} s`;
+      state.textContent = `${   label} (dernier message : ${seen})`;
+      state.className = data.online ? "online" : "offline";
+
+    } 
+    
+    catch {
+      state.textContent = "Serveur injoignable";
+      state.className = "";
+    }
+  }
+
+  refresh();                  
+  setInterval(refresh, 5000); // refresh tout les 5
+</script>
