@@ -14,6 +14,11 @@ h1 {
   border-bottom: 1px solid #333;
 }
 
+h2 {
+  font-size: 1.2rem;
+  margin-top: 32px;
+}
+
 #state {
   padding: 24px 16px;
   font-size: 1.2rem;
@@ -23,6 +28,16 @@ h1 {
 
 #state.online  { border-color: #4caf50; }
 #state.offline { border-color: #ef5350; }
+
+
+#events {
+  padding: 12px 16px;
+  background: #1e1e1e;
+  text-align: left;
+  font-family: Consolas, monospace;
+  line-height: 1.8;
+  white-space: pre-wrap;      
+}
 
 @media (max-width: 600px) {
   h1     { font-size: 1.6rem; }

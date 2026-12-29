@@ -7,6 +7,11 @@
 <h1>Netsentra</h1>
 <p id="state">Chargement...</p>
 
+<h2>Événements</h2>
+<pre id="events"></pre>
+
+
+
 <script>
   async function refresh() {
     const state = document.getElementById("state");
@@ -29,4 +34,16 @@
 
   refresh();                  
   setInterval(refresh, 5000); // refresh tout les 5
+
+    async function refreshEvents() {
+    const response = await fetch("/events");
+    const data = await response.json();
+
+    // Une ligne de texte par événement
+    document.getElementById("events").textContent =
+      data.events.join("\n")
+  }
+
+  refreshEvents();
+  setInterval(refreshEvents, 5000);
 </script>
