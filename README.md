@@ -2,7 +2,7 @@
 
 [Version française](README.fr.md)
 
-A beginner IoT security project: an ESP32 sends authenticated heartbeats over Wi-Fi to a Python server, and a web dashboard shows whether the device is alive and what happened.
+A beginner IoT security project: an ESP32 sends authenticated heartbeats over Wi-Fi to a python server, and a web dashboard shows whether the device is alive and what happened.
 
 ## Preview
 
@@ -73,10 +73,8 @@ Open the folder in VS Code with the PlatformIO extension, then click **Upload**.
 
 - HTTP is not encrypted: the API key can be captured by someone able to intercept traffic on the local network.
 - The dashboard, `/status` and `/events` have no authentication.
-- The brute-force detection raises an alert but does not block the sender.
 - Events are kept in memory and lost when the server restarts.
 - The server tracks a single device.
-- Flask's development server is used: for a trusted local network only.
 
 ## Possible improvements
 
