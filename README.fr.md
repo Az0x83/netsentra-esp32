@@ -18,7 +18,7 @@ Version actuelle : **v1.0** (une carte).
 
 ![Journal d'événements avec alerte d'intrusion](docs/events.png)
 
-![Montage](docs/montage.jpg)
+![Montage](docs/montage.png)
 
 ## Fonctionnalités
 

@@ -18,7 +18,7 @@ Current version: **v1.0** (one device).
 
 ![Event log with intrusion alert](docs/events.png)
 
-![Hardware setup](docs/montage.jpg)
+![Hardware setup](docs/montage.png)
 
 ## Features
 
